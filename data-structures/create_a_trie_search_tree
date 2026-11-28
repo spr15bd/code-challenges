@@ -28,7 +28,7 @@ var Trie = function() {
       console.log("currentNode is now: ", currentNode)
       // if word length is zero return
       if (word.length === 0) {
-        console.log("finished word")
+        this.setEnd()
         return currentNode
       } else {
         return addWord(word, currentNode)
@@ -36,7 +36,7 @@ var Trie = function() {
     }
   }
   this.print = function() {
-    console.log("Nodes ", this.nodes[0])
+    console.log("Nodes ", this.nodes[0].keys.get('w'))
     return this.nodes.keys[0]
   }
   this.isWord = function() {
