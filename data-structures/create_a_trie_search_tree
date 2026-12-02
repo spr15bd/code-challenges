@@ -38,8 +38,10 @@ var Trie = function() {
     let wordsArray = []
     let wordArray = ''
     
-    this.nodes[2].forEach(key=>{
-      wordArray += key.value
+    console.log("Node 0 ", this.nodes[0].keys)
+    this.nodes[0].keys.forEach(key=>{
+      console.log("Key is ", key.keys)
+      wordArray += key.keys.value
     })
     console.log("word 1 was: ", wordArray)
     return this.nodes
