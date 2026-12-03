@@ -24,7 +24,6 @@ var Trie = function() {
       
       // pop 1st letter
       word = word.substring(1,word.length)
-      console.log("currentNode is now: ", currentNode.keys)
       // if word length is zero return
       if (word.length === 0) {
         currentNode.setEnd()
@@ -38,13 +37,15 @@ var Trie = function() {
     let wordsArray = []
     let wordArray = ''
     
-    console.log("Node 0 ", this.nodes[0].keys)
-    this.nodes[0].keys.forEach(key=>{
-      console.log("Key is ", key.keys)
-      wordArray += key.keys.value
+    this.nodes.forEach(node=>{
+      node.keys.forEach((key,value)=>{
+        wordArray += value
+      })
+      wordsArray.push(wordArray)
+      wordArray = ''
     })
-    console.log("word 1 was: ", wordArray)
-    return this.nodes
+    
+    return wordsArray
   }
   this.isWord = function() {
     return false
