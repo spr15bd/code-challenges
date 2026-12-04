@@ -48,7 +48,21 @@ var Trie = function() {
     return wordsArray
   }
   this.isWord = function() {
-    return false
+    let wordsArray = []
+    let wordArray = ''
+    
+    this.nodes.forEach(node=>{
+      node.keys.forEach((key,value)=>{
+        wordArray += value
+      })
+      wordsArray.push(wordArray)
+      wordArray = ''
+    })
+    if (wordsArray.includes(testWord)) {
+      return true
+    } else {
+      return false
+    }
   }
   // Only change code above this line
 };
