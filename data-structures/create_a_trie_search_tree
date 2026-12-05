@@ -47,22 +47,15 @@ var Trie = function() {
     
     return wordsArray
   }
-  this.isWord = function() {
+  this.isWord = function(testWord) {
     let wordsArray = []
     let wordArray = ''
     
     this.nodes.forEach(node=>{
-      node.keys.forEach((key,value)=>{
-        wordArray += value
+      node.keys.forEach((value)=>{
+        console.log("Value is ", value.keys)
       })
-      wordsArray.push(wordArray)
-      wordArray = ''
     })
-    if (wordsArray.includes(testWord)) {
-      return true
-    } else {
-      return false
-    }
   }
   // Only change code above this line
 };
@@ -72,4 +65,4 @@ trie.add("word")
 trie.add("new")
 trie.add("another")
 trie.print()
-//displayTree()
+console.log("Is 'word' a word? ", trie.isWord('new'))
