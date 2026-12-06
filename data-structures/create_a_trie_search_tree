@@ -47,15 +47,24 @@ var Trie = function() {
     
     return wordsArray
   }
-  this.isWord = function(testWord) {
-    let wordsArray = []
-    let wordArray = ''
-    
-    this.nodes.forEach(node=>{
-      node.keys.forEach((value)=>{
-        console.log("Value is ", value.keys)
+  this.isWord = function(testWord) { 
+    let foundWord = ''
+    let currentWord = ''   
+    this.nodes.forEach((node)=>{
+      node.keys.forEach((key,value)=>{
+        console.log("Value is ", value)
+        currentWord += value
       })
+      if (testWord === currentWord) {
+        console.log("TRUE")
+        foundWord = currentWord
+      }
     })
+    if (foundWord.length > 0) {
+      return true
+    } else {
+      return false
+    }
   }
   // Only change code above this line
 };
@@ -65,4 +74,4 @@ trie.add("word")
 trie.add("new")
 trie.add("another")
 trie.print()
-console.log("Is 'word' a word? ", trie.isWord('new'))
+console.log("Is 'card' a word? ", trie.isWord('card'))
