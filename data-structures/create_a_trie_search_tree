@@ -49,8 +49,8 @@ var Trie = function() {
   }
   this.isWord = function(testWord) {
     while (testWord.length > 0) {
-      let char = testWord.charAt(0)
-      testWord = testWord.split(1,testWord.length)
+      let testWordArray = testWord.split()
+      console.log("typeof testWord is ", typeof testWord)
     } 
     /*let foundWord = ''
     let currentWord = ''   
