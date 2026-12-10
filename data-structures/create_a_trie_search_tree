@@ -48,18 +48,18 @@ var Trie = function() {
     return wordsArray
   }
   this.isWord = function(testWord) {
-    while (testWord.length > 0) {
-      let testWordArray = testWord.split()
-      console.log("typeof testWord is ", typeof testWord)
+    let testWordArray = testWord.split()
+    while (testWordArray.length > 0) {
+      testWordArray.shift()
     } 
-    /*let foundWord = ''
+    let foundWord = ''
     let currentWord = ''   
     this.nodes.forEach((node)=>{
       node.keys.forEach((key,value)=>{
         console.log("Value is ", value)
         currentWord += value
       })
-      if (testWord === currentWord) {
+      if (node.isEnd && testWord === currentWord) {
         console.log("TRUE")
         foundWord = currentWord
       }
@@ -68,7 +68,7 @@ var Trie = function() {
       return true
     } else {
       return false
-    }*/
+    }
   }
   // Only change code above this line
 };
