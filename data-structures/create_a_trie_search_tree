@@ -29,7 +29,7 @@ var Trie = function() {
         currentNode.setEnd()
         return currentNode
       } else {
-        return addWord(word, currentNode)
+        return addWord(word, new Node())
       }
     }
   }
@@ -55,11 +55,12 @@ var Trie = function() {
     let foundWord = ''
     let currentWord = ''   
     this.nodes.forEach((node)=>{
+      console.log("End? ", node.isEnd())
       node.keys.forEach((key,value)=>{
         console.log("Value is ", value)
         currentWord += value
       })
-      if (node.isEnd && testWord === currentWord) {
+      if (node.isEnd() && testWord === currentWord) {
         console.log("TRUE")
         foundWord = currentWord
       }
@@ -78,4 +79,4 @@ trie.add("word")
 trie.add("new")
 trie.add("another")
 trie.print()
-console.log("Is 'card' a word? ", trie.isWord('card'))
+console.log("Is 'word' a word? ", trie.isWord('word'))
