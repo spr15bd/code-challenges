@@ -11,26 +11,22 @@ var Node = function() {
 };
 var Trie = function() {
   // Only change code below this line
-  this.root = new Node()
   this.nodes = []
-  this.add = function(word) {
+  this.add = function(word, node) {
     let n = new Node()
-    this.nodes.push(addWord(word, n))
-    function addWord(word, currentNode) {
+    if (!currentNode.keys.has(word[0])) {
+      this.nodes.keys.set(word, n)
       // Check if each subtree at each level has the then first letter of word as a key, and proceed by adding the letter to the subtree if not already there.
-      if (!currentNode.keys.has(word[0])) {
-        currentNode.keys.set(word[0], currentNode)
-      }
+    }
       
-      // pop 1st letter
-      word = word.substring(1,word.length)
-      // if word length is zero return
-      if (word.length === 0) {
-        currentNode.setEnd()
-        return currentNode
-      } else {
-        return addWord(word, new Node())
-      }
+    // pop 1st letter
+    word = word.substring(1,word.length)
+    // if word length is zero return
+    if (word.length === 0) {
+      currentNode.setEnd()
+      return currentNode
+    } else {
+      return addWord(word, currentNode.keys.get(word[0]))
     }
   }
   this.print = function() {
