@@ -13,7 +13,7 @@ var Trie = function() {
   // Only change code below this line
   this.root = new Node()
   let n = new Node()
-  this.add = function(word) {
+  this.add = function(word, n) {
     if (!n.keys.has(word[0])) {
       console.log("letter is not already in")
       n.keys.set(word[0], n)
@@ -72,6 +72,7 @@ var Trie = function() {
 
 let trie = new Trie()
 trie.add("word")
+console.log(trie.n)
 trie.add("new")
 trie.add("another")
 trie.print()
