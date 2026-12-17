@@ -35,11 +35,16 @@ let Trie = function() {
     
     //console.log("first letter ", this.root.keys.entries().next().value)
     this.root.keys.forEach(node=>{
-      this.root.keys.forEach((key,value)=>{
-        wordArray += value
+      console.log("node is: ", node)
+      node.keys.forEach((key,value)=>{
+        console.log("key: ", key, ", value: ", value)
+        if (!key.isEnd()) {
+          wordArray += value
+        } else {
+          wordsArray.push(wordArray)
+          wordArray = ''
+        }
       })
-      wordsArray.push(wordArray)
-      wordArray = ''
     })
     
     return wordsArray
@@ -76,5 +81,6 @@ trie.add("word")
 console.log(trie.n)
 trie.add("new")
 trie.add("another")
-trie.print()
+console.log("printed words are ", trie.print())
+
 console.log("Is 'word' a word? ", trie.isWord('word'))
