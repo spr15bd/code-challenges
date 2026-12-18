@@ -38,13 +38,13 @@ let Trie = function() {
       console.log("node is: ", node)
       node.keys.forEach((key,value)=>{
         console.log("key: ", key, ", value: ", value)
-        if (!key.isEnd()) {
-          wordArray += value
-        } else {
-          wordsArray.push(wordArray)
-          wordArray = ''
-        }
+        wordArray += value
+        
       })
+      if (!node.isEnd()) {
+        wordsArray.push(wordArray)
+        wordArray = ''
+      }
     })
     
     return wordsArray
