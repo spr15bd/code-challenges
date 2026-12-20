@@ -33,15 +33,15 @@ let Trie = function() {
     let wordsArray = []
     let wordArray = ''
     
-    //console.log("first letter ", this.root.keys.entries().next().value)
-    this.root.keys.forEach(node=>{
-      console.log("node is: ", node)
-      node.keys.forEach((key,value)=>{
+    console.log("ROOT IS ", this.root)
+    this.root.keys.forEach(key=>{
+      console.log("key is: ", key)
+      //key.keys.forEach((key,value)=>{
         console.log("key: ", key, ", value: ", value)
         wordArray += value
         
-      })
-      if (!node.isEnd()) {
+      //})
+      if (key.isEnd()) {
         wordsArray.push(wordArray)
         wordArray = ''
       }
