@@ -26,7 +26,7 @@ let Trie = function() {
         //return node
       } else {
         console.log("word is ", word)
-        return this.add(word, node)
+        return this.add(word, node.keys.set(word[0]))
       }
     }
   }
@@ -34,10 +34,14 @@ let Trie = function() {
     let wordsArray = []
     let wordArray = ''
     
-    this.root.keys.forEach(value=>{
-      console.log("key value is: ", value)
+    console.log("ROOT keys: ", this.root.keys)
+
+
+
+    this.root.forEach(key=>{
+      console.log("key value is: ", key)
       //key.keys.forEach((key,value)=>{
-        console.log("value: ", value.keys.get('w'))
+        console.log("value: ", value.keys.keys())
         wordArray += value
         
       //})
