@@ -14,22 +14,25 @@ let Trie = function() {
   this.root = new Node()
   this.add = function (word, node = this.root) {
     if (!node.keys.has(word[0])) {
-      console.log("letter ", word[0], " is not already in")
+      console.log("letter ", word[0], " is not already in node")
       node.keys.set(word[0], new Node())
       // Check if each subtree at each level has the then first letter of word as a key, and proceed by adding the letter to the subtree if not already there.
       // pop 1st letter
-      word = word.substring(1,word.length)
+      word = word.substring(1)
       // if word length is zero return
       if (word.length===0) {
         node.setEnd()
         return
       }
+      console.log("About to add ", node.keys.get(word[0]))
       return this.add(word, node.keys.get(word[0]))
     } else {
+      console.log("letter ", word[0], " is already in node")
       if (word.length===0) {
         node.setEnd()
         return
       }
+      console.log("About to add ", node.keys.get(word[0]))
       return this.add(word, node.keys.get(word[0]))
     }
   }
