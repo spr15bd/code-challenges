@@ -9,37 +9,112 @@ var Node = function() {
     return this.end;
   };
 };
-var Trie = function() {
+let Trie = function() {
   // Only change code below this line
-  this.nodes = []
-  this.add = function(word) {
-    let n = new Node()
-    this.nodes.push(addWord(word, n))
-    function addWord(word, root) {
-      const currentNode = root
-      // add 1st letter of word to the node
-      currentNode.keys.set(1, word[0])
+  this.root = new Node()
+  this.add = function (word, node = this.root) {
+    // if word length is zero return
+    if (word.length===0) {
+      node.setEnd()
+      return
+    }
+    if (!node.keys.has(word[0])) {
+      node.keys.set(word[0], new Node())
+      // Check if each subtree at each level has the then first letter of word as a key, and proceed by adding the letter to the subtree if not already there.
       // pop 1st letter
-      word = word.substring(1,word.length)
-      console.log("word is now: ", word)
-      // if word length is zero return
-      if (word.length === 0) {
-        return root
-      } else {
-        addWord(word, n)
-      }
+      let oldWord = word
+      word = word.substring(1, word.length)
+      
+      return this.add(word, node.keys.get(oldWord[0]))
+    } else {
+      console.log("letter ", word[0], " is already in node")
+      // pop 1st letter
+      let oldWord = word
+      word = word.substring(1, word.length)
+      return this.add(word, node.keys.get(oldWord[0]))
     }
   }
   this.print = function() {
-    console.log("Nodes ", this.nodes[0])
-    return this.nodes
+    let wordsArray = []
+    let wordArray = ''
+    let node = this.root
+    
+    let getWord = function(node) {
+      let next = node.keys.entries().next().value
+      if (next) {
+        console.log("KEYS", next)
+        wordArray += next[0]
+        if (!next.isEnd) {
+          getWord(next[1])
+        }
+      }
+    }
+
+    console.log("GETWORD ", getWord(node))
+    wordsArray.push(wordArray)
+    
+    return wordsArray
+    
+    const map = this.root.keys
+    console.log("map: ", map)
+    //console.log("ROOT keys: ", iterator.next().value)
+    //console.log("ROOT keys: ", iterator.next().value)
+    //console.log("ROOT keys: ", iterator.next().value)
+    map.forEach((key,value) => {
+      console.log("MAP ITEM ", key, " ", value)
+      wordArray+=value
+      key.keys.forEach((key,value) => {
+        console.log("value is ", value)
+      })
+    })
+
+    
+      //console.log("key value is: ", key)
+      //key.keys.forEach((key,value)=>{
+        //console.log("value: ", value.keys.keys())
+        
+        
+      //})
+      if (key.isEnd()) {
+        wordsArray.push(wordArray)
+        wordArray = ''
+      }
+    
+    
+    return wordsArray
   }
-  this.isWord = function() {
-    return false
+  this.isWord = function(testWord) {
+    let testWordArray = testWord.split()
+    while (testWordArray.length > 0) {
+      testWordArray.shift()
+    } 
+    let foundWord = ''
+    let currentWord = ''   
+    this.root.keys.forEach((node)=>{
+      console.log("End? ", node.isEnd())
+      node.keys.forEach((key,value)=>{
+        console.log("Value is ", value)
+        currentWord += value
+      })
+      if (node.isEnd() && testWord === currentWord) {
+        console.log("TRUE")
+        foundWord = currentWord
+      }
+    })
+    if (foundWord.length > 0) {
+      return true
+    } else {
+      return false
+    }
   }
   // Only change code above this line
 };
 
 let trie = new Trie()
 trie.add("word")
-trie.print()
+console.log(trie.n)
+trie.add("new")
+trie.add("another")
+console.log("printed words are ", trie.print())
+
+console.log("Is 'word' a word? ", trie.isWord('word'))
