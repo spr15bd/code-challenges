@@ -27,8 +27,7 @@ let Trie = function() {
       
       return this.add(word, node.keys.get(oldWord[0]))
     } else {
-      console.log("letter ", word[0], " is already in node")
-      // pop 1st letter
+      // remove 1st letter
       let oldWord = word
       word = word.substring(1, word.length)
       return this.add(word, node.keys.get(oldWord[0]))
@@ -41,6 +40,7 @@ let Trie = function() {
     
     let getWord = function(node) {
       let next = node.keys.entries().next().value
+      console.log("NEXT ", next)
       if (next) {
         console.log("KEYS", next)
         wordArray += next[0]
@@ -50,7 +50,8 @@ let Trie = function() {
       }
     }
 
-    console.log("GETWORD ", getWord(node))
+    getWord(node)
+    console.log("GETWORD ", wordArray)
     wordsArray.push(wordArray)
     
     return wordsArray
