@@ -35,52 +35,31 @@ let Trie = function() {
   }
   this.print = function() {
     let wordsArray = []
-    let wordArray = ''
+    let wordArray = new String()
     let node = this.root
-    
+
     let getWord = function(node) {
+      console.log("1st ", node.keys)
       let next = node.keys.entries().next().value
-      console.log("NEXT ", next)
+      
       if (next) {
         console.log("KEYS", next)
         wordArray += next[0]
-        if (!next.isEnd) {
+        if (!next[1].isEnd()) {
           getWord(next[1])
+        } else {
+          wordsArray.push(wordArray)
+          wordArray = new String()
+          return
         }
       }
     }
 
-    getWord(node)
-    console.log("GETWORD ", wordArray)
-    wordsArray.push(wordArray)
-    
-    return wordsArray
-    
-    const map = this.root.keys
-    console.log("map: ", map)
-    //console.log("ROOT keys: ", iterator.next().value)
-    //console.log("ROOT keys: ", iterator.next().value)
-    //console.log("ROOT keys: ", iterator.next().value)
-    map.forEach((key,value) => {
-      console.log("MAP ITEM ", key, " ", value)
-      wordArray+=value
-      key.keys.forEach((key,value) => {
-        console.log("value is ", value)
-      })
+    node.keys.forEach((key,value) => {
+      wordArray += value
+      console.log("Added ", value, " to current word")
+      getWord(key)
     })
-
-    
-      //console.log("key value is: ", key)
-      //key.keys.forEach((key,value)=>{
-        //console.log("value: ", value.keys.keys())
-        
-        
-      //})
-      if (key.isEnd()) {
-        wordsArray.push(wordArray)
-        wordArray = ''
-      }
-    
     
     return wordsArray
   }
@@ -113,9 +92,9 @@ let Trie = function() {
 
 let trie = new Trie()
 trie.add("word")
-console.log(trie.n)
 trie.add("new")
-trie.add("another")
-console.log("printed words are ", trie.print())
+trie.add("car")
+trie.add("cat")
+console.log("All words added: ", trie.print())
 
 console.log("Is 'word' a word? ", trie.isWord('word'))
